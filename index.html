@@ -677,6 +677,16 @@
   .pipe-dialog .modal-box { max-width: 640px; }
   .pipe-dialog .modal-message { font-size: 13px; line-height: 1.55; }
   .pipe-dialog ul { margin: 6px 0 8px 18px; }
+  .pipe-dialog .modal-box { max-height: 88vh; display: flex; flex-direction: column; }
+  .pipe-dialog .modal-message { overflow-y: auto; min-height: 0; }
+  .g-filter { width: 100%; margin: 4px 0 8px; }
+  .g-list { max-height: 55vh; overflow-y: auto; border: 1px solid var(--border); border-radius: 3px; }
+  .g-group { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); padding: 6px 10px; background: var(--surface2); position: sticky; top: 0; }
+  .g-sheet { display: flex; justify-content: space-between; gap: 16px; width: 100%; text-align: left; padding: 7px 10px; background: transparent; color: var(--text);
+    border: 0; border-top: 1px solid var(--border); cursor: pointer; font-size: 12px; }
+  .g-sheet:hover { background: var(--surface2); }
+  .g-sheet.g-match .g-name { color: var(--accent3); font-weight: 600; }
+  .g-when { color: var(--muted); white-space: nowrap; font-size: 11px; }
 </style>
 </head>
 <body>
@@ -5966,14 +5976,25 @@ async function openGoogleDialog() {
     const ids = await googleFolders();
     const files = await googleSheetsIn(ids.entry);
     const match = files.filter(f => googleSiteMatch(f.name)), rest = files.filter(f => !googleSiteMatch(f.name));
-    const row = f => '<button class="site-btn g-sheet' + (googleSiteMatch(f.name) ? ' has-state' : '') + '" data-id="' + h(f.id) + '">' + h(f.name) +
-      '<br><span class="pipe-muted">changed ' + h(fmtTime(f.modifiedTime)) + (f.lastModifyingUser ? ' by ' + h(f.lastModifyingUser.displayName) : '') + '</span></button>';
+    const row = f => '<button class="g-sheet' + (googleSiteMatch(f.name) ? ' g-match' : '') + '" data-id="' + h(f.id) + '" data-name="' + h(String(f.name).toLowerCase()) + '">' +
+      '<span class="g-name">' + h(f.name) + '</span><span class="g-when">' + h(fmtTime(f.modifiedTime)) + (f.lastModifyingUser ? ' · ' + h(f.lastModifyingUser.displayName) : '') + '</span></button>';
     const body = $('pipe-dialog-body');
-    body.innerHTML = '<p>Signed in as ' + h(G.user.emailAddress || G.user.displayName) + '. Sheets in ' + h(ids.where + '/' + GOOGLE.entryFolder) + ':</p>' +
-      (files.length ? (match.length ? '<div class="pipe-h3">Matching ' + h(PIPE.site) + '</div><div class="site-grid">' + match.map(row).join('') + '</div>' : '') +
-        (rest.length ? '<div class="pipe-h3" style="margin-top:10px">' + (match.length ? 'Other sheets' : 'All sheets') + '</div><div class="site-grid">' + rest.map(row).join('') + '</div>' : '')
-        : '<p class="pipe-warn">No sheets in that folder.</p>') +
+    body.innerHTML = '<p>Signed in as ' + h(G.user.emailAddress || G.user.displayName) + '. ' + files.length + ' sheet' + (files.length === 1 ? '' : 's') + ' in ' + h(ids.where + '/' + GOOGLE.entryFolder) + '.</p>' +
+      (files.length ? '<input class="pipe-input g-filter" id="g-filter" placeholder="Type to filter (e.g. part of the site name)" autocomplete="off">' +
+        '<div class="g-list" id="g-list">' +
+        (match.length ? '<div class="g-group">Matching ' + h(PIPE.site) + '</div>' + match.map(row).join('') : '') +
+        (rest.length ? '<div class="g-group">' + (match.length ? 'Other sheets' : 'All sheets') + '</div>' + rest.map(row).join('') : '') +
+        '</div>' : '<p class="pipe-warn">No sheets in that folder.</p>') +
       '<p class="pipe-muted">The sheet is read as .xlsx (the same as File › Download › Microsoft Excel)' + (PIPE.mode === 'folder' ? ' and a copy is saved in ' + h(PIPE.dir.name) : '') + '.</p>';
+    const filt = $('g-filter');
+    if (filt) {
+      filt.addEventListener('input', () => {
+        const t = filt.value.trim().toLowerCase();
+        body.querySelectorAll('.g-sheet').forEach(b => { b.style.display = !t || b.getAttribute('data-name').includes(t) ? '' : 'none'; });
+        body.querySelectorAll('.g-group').forEach(g => { g.style.display = t ? 'none' : ''; });
+      });
+      filt.focus();
+    }
     body.querySelectorAll('.g-sheet').forEach(b => b.addEventListener('click', () => {
       const f = files.find(x => x.id === b.getAttribute('data-id'));
       $('pipe-dialog').classList.remove('visible');
