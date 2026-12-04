@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CRANE Pipeline</title>
-<!-- CRANE_Pipeline.html 3.0. Built from CRANE_Data_Comparison_Tool.html v3.16 (comparison engine),
+<!-- CRANE_Pipeline.html 3.1. Built from CRANE_Data_Comparison_Tool.html v3.16 (comparison engine),
      a port of CRANE_file_retrieve.R + CRANE Pre-check source.R (stages 1-4), and the Pipeline UI.
      Chrome is needed for folder access (File System Access API). -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -647,6 +647,9 @@
   .site-btn { text-align: left; padding: 8px 10px; background: var(--surface2); border: 1px solid var(--border); color: var(--text); border-radius: 3px; cursor: pointer; font-size: 12px; }
   .site-btn.has-state { border-left: 3px solid var(--accent3); }
   .site-btn:hover { border-color: var(--accent); }
+  .site-btn.checked { opacity: 0.75; }
+  .checked-sites { margin-top: 12px; }
+  .checked-sites summary { cursor: pointer; }
   #site-picker { margin-top: 14px; }
   .drop-card.drag-over { border-color: var(--accent); }
   .cmp-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -890,7 +893,7 @@
   </div>
 </div>
 <script>
-const PIPE_VERSION_STR = '3.0';
+const PIPE_VERSION_STR = '3.1';
 const REF_BUILTIN = {"name":"built-in","date":"30-Nov-2026","sources":{"fixes":"CRANE_name_fixes.csv","sites":"ALL_Sites_21_Apr_2026.csv","lookups":"CRANE Template.xlsx"},"fixes":[["all","Site","rename","LEUCADIA","Leucadia"],["all","Site","rename","LITTLE DUME WEST","Little Dume West"],["all","Site","rename","SBI - CAT CANYON","SBI - Cat Canyon"],["all","Site","rename","SCAI - Blue Caverns","SCAI - Blue Cavern"],["all","Site","rename","SCAI - Ironbound Cove","SCAI - Iron Bound Cove"],["all","Site","rename","SCLI North Range","SCLI - North Range"],["all","Site","rename","Point Vincente West","Point Vicente West"],["all","Site","rename","White Point","Whites Point"],["all","Site","rename","Hermosa AR Giants","Hermosa Beach AR - Giants"],["all","Site","rename","Marina del Rey AR F","Marina del Rey AR - F"],["all","Site","rename","Marina Del Rey AR - F","Marina del Rey AR - F"],["all","Site","rename","Marina Del Rey AR F","Marina del Rey AR - F"],["all","Site","rename","Marina Del Rey AR I","Marina del Rey AR - I"],["all","Site","rename","Marina Del Rey AR - I","Marina del Rey AR - I"],["all","Site","rename","Marina Del Rey - I","Marina del Rey AR - I"],["all","Site","rename","Marina del Rey AR K","Marina del Rey AR - K"],["all","Site","rename","Marina Del Rey AR - K","Marina del Rey AR - K"],["all","Site","rename","Marina Del Rey AR K","Marina del Rey AR - K"],["all","Site","rename","Marina Del Rey AR - C","Marina del Rey AR - C"],["all","Site","rename","Marina Del Rey AR - H","Marina del Rey AR - H"],["all","Site","rename","Marina Del Rey AR - O","Marina del Rey AR - O"],["all","Site","rename","Marina Del Rey AR - Q","Marina del Rey AR - Q"],["all","Site","rename","Marina Del Rey AR - R","Marina del Rey AR - R"],["all","Site","rename","Santa Monica AR-A ARM","Santa Monica AR - A"],["all","Site","rename","Santa Monica AR A","Santa Monica AR - A"],["all","Site","rename","Santa Monica AR B","Santa Monica AR - B"],["all","Site","rename","Santa Monica AR C","Santa Monica AR - C"],["all","Site","rename","Santa Monica AR-C","Santa Monica AR - C"],["all","Site","rename","Hermosa Beach AR Giants","Hermosa Beach AR - Giants"],["all","Site","rename","Harmosa Beach AR - Boxes","Hermosa Beach AR - Boxes"],["all","Site","rename","Santa Monica Jetty (Center)","Santa Monica Jetty - Exterior"],["all","Site","rename","SMB AR - 2","Santa Monica Bay AR - 2"],["all","Site","rename","SMB AR - 7","Santa Monica Bay AR - 7"],["all","Site","rename","SMB AR - 11","Santa Monica Bay AR - 11"],["all","Site","rename","SMB AR - 16","Santa Monica Bay AR - 16"],["all","Site","rename","SMB AR - 17","Santa Monica Bay AR - 17"],["all","Site","rename","SMB AR - 18","Santa Monica Bay AR - 18"],["all","Site","rename","SMB AR - 20","Santa Monica Bay AR - 20"],["all","Site","rename","SMB AR - 22","Santa Monica Bay AR - 22"],["all","Site","rename","PVR 2A ARM","PVR 2A"],["all","Site","rename","PVR 2B ARM","PVR 2B"],["all","Site","rename","PVR 2C ARM","PVR 2C"],["all","Site","rename","PVR 4B ARM","PVR 4B"],["all","Site","rename","PVR 4C ARM","PVR 4C"],["all","Site","rename","PVR 4D ARM","PVR 4D"],["all","Site","rename","PVR 5A ARM","PVR 5A"],["all","Site","rename","PVR 5B ARM","PVR 5B"],["all","Site","rename","PVR 5C ARM","PVR 5C"],["all","Site","rename","PVR 6A ARM","PVR 6A"],["all","Site","rename","PVR 6C ARM","PVR 6C"],["all","Site","rename","PVR 6D ARM","PVR 6D"],["all","Site","rename","PVR 7A ARM","PVR 7A"],["all","Site","rename","PVR 7B ARM","PVR 7B"],["all","Site","rename","PVR 7C ARM","PVR 7C"],["all","Site","rename","PVR 8A ARM","PVR 8A"],["all","Site","rename","PVR 8B ARM","PVR 8B"],["all","Site","rename","PVR 8C ARM","PVR 8C"],["all","DepthZone","rename","MIddle","Middle"],["all","DepthZone","rename","middle","Middle"],["all","DepthZone","rename","INNER","Inner"],["all","DepthZone","rename","MIDDLE","Middle"],["all","DepthZone","rename","OUTER","Outer"],["all","DepthZone","rename","DEEP","Deep"],["all","TransectType","rename","BOTTOM","Bottom"],["all","TransectType","rename","MIDWATER","Midwater"],["all","TransectType","rename","CANOPY","Canopy"],["all","TransectType","rename","SWATH","Swath"],["event","TemperatureUnits","rename","C`","C"],["event","VisibilityUnits","rename","M","m"],["event","SurgeUnits","rename","M","m"],["event","SurveyDepthUnits","rename","M","m"],["fish","Species","rename","No Fish","No fish"],["fish","Species","rename","Sebastes dalli","Sebastes dallii"],["fish","Species","rename","Sebastes dalii","Sebastes dallii"],["fish","Species","rename","Trachurus symmethcus","Trachurus symmetricus"],["fish","Species","rename","Rhinobatis productus","Rhinobatos productus"],["fish","Species","rename","Sebastes paucispinus","Sebastes paucispinis"],["fish","Species","rename","Sebastas pauscipinus","Sebastes paucispinis"],["fish","Species","rename","Gibbonsia nigricans","Girella nigricans"],["fish","Species","rename","Medialuna Californiensis","Medialuna californiensis"],["fish","Species","rename","Rhacochilus vacca","Damalichthys vacca"],["fish","Species","rename","Xenistius californiensis","Haemulon californiensis"],["fish","Species","rename","Rathbonella alleni","Rathbunella alleni"],["fish","Species","rename","Labrisomas xanti","Labrisomus xanti"],["fish","Species","rename","Carcharinus obscurus","Carcharhinus obscurus"],["fish","Species","rename","Oxyjulius californica","Oxyjulis californica"],["fish","Species","rename","Decapturus macarellus","Decapterus macarellus"],["fish","Species","drop","Phoca vitulina",""],["fish","Species","drop","Panulirus interruptus",""],["fish","Species","drop","Chelonia mydas",""],["fish","EstimatedLengthUnits","rename","CM","cm"],["fish","sheephead.sex","rename","FALSE","F"],["fish","sheephead.sex","rename","Female","F"],["fish","sheephead.sex","rename","Male","M"],["swath","BenthicReefSpecies","rename","Arbacia stellata","Arbacia incisa"],["swath","BenthicReefSpecies","rename","Bursa californica","Crossata californica"],["swath","BenthicReefSpecies","rename","Cystoseira osmundacea","Stephanocystis osmundacea"],["swath","BenthicReefSpecies","rename","Crassedoma giganteum","Crassadoma gigantea"],["swath","BenthicReefSpecies","rename","Ophioderma panamense","Ophioderma panamensis"],["swath","BenthicReefSpecies","rename","Cypraea spadicea","Neobernaya spadicea"],["swath","BenthicReefSpecies","rename","Chromodoris macfarlandi","Felimida macfarlandi"],["swath","BenthicReefSpecies","rename","Chromodoris macfarlandii","Felimida macfarlandi"],["swath","BenthicReefSpecies","rename","Felmida macfarlandi","Felimida macfarlandi"],["swath","BenthicReefSpecies","rename","Femilare californiensis","Felimare californiensis"],["swath","BenthicReefSpecies","rename","Hypselodoris californiensis","Felimare californiensis"],["swath","BenthicReefSpecies","rename","Mexichromis porterae","Felimare porterae"],["swath","BenthicReefSpecies","rename","Mexichromis spp.","Felimare porterae"],["swath","BenthicReefSpecies","rename","Phyllactis bradleyi","Actinostella bradleyi"],["swath","BenthicReefSpecies","rename","Suberites montiniger","Pseudosuberites montiniger"],["swath","BenthicReefSpecies","rename","Megastrea undosa","Megastraea undosa"],["swath","BenthicReefSpecies","rename","Pteropurpura festiva","Ceratostoma and Pteropurpura"],["swath","BenthicReefSpecies","rename","Pteropurpura trialata","Ceratostoma and Pteropurpura"],["swath","BenthicReefSpecies","rename","Ceratostoma foliatum","Ceratostoma and Pteropurpura"],["swath","BenthicReefSpecies","rename","other whelk","Ceratostoma and Pteropurpura"],["swath","BenthicReefSpecies","rename","Tetila sp. B","Tetilla sp B"],["swath","BenthicReefSpecies","rename","Tetilla sp. B","Tetilla sp B"],["swath","BenthicReefSpecies","rename","Lithopoma gibberosum","Pomaulax gibberosus"],["swath","BenthicReefSpecies","rename","Lithopoma gibberosa","Pomaulax gibberosus"],["swath","BenthicReefSpecies","rename","Stephancystis","Stephanocystis osmundacea"],["swath","BenthicReefSpecies","rename","Stephanocystis dioca","Stephanocystis dioica"],["swath","BenthicReefSpecies","rename","Stephanocystis osmundadea","Stephanocystis osmundacea"],["swath","BenthicReefSpecies","rename","Felimare spp.","Felimare californiensis"],["swath","BenthicReefSpecies","rename","Acanthadorus hudsoni","Acanthodoris hudsoni"],["swath","BenthicReefSpecies","rename","Acanthadoris hudsoni","Acanthodoris hudsoni"],["swath","BenthicReefSpecies","rename","Strongylocentrotus franciscanus","Mesocentrotus franciscanus"],["swath","BenthicReefSpecies","rename","Parastichopus parvimensis","Apostichopus parvimensis"],["swath","BenthicReefSpecies","rename","Parastichopus californicus","Apostichopus californicus"],["swath","BenthicReefSpecies","rename","Hemisqilla ensigera","Hemisquilla californiensis"],["swath","BenthicReefSpecies","rename","Hemisquilla ensigera","Hemisquilla californiensis"],["swath","BenthicReefSpecies","rename","Heterocrypta occidetanlis","Heterocrypta occidentalis"],["swath","BenthicReefSpecies","rename","Hermissenda crassicornis","Hermissenda opalescens"],["swath","BenthicReefSpecies","rename","Sargassum homeri","Sargassum horneri"],["swath","BenthicReefSpecies","rename","Leptogorgia Alba","Leptogorgia alba"],["swath","BenthicReefSpecies","drop","Aglaophenia struthionides",""],["swath","BenthicReefSpecies","drop","Alcyonium rudyi",""],["swath","BenthicReefSpecies","drop","Asparagopsis",""],["swath","BenthicReefSpecies","drop","brown algae - erect",""],["swath","BenthicReefSpecies","drop","Chaceia ovoidea",""],["swath","BenthicReefSpecies","drop","Chondracanthus exasperatus",""],["swath","BenthicReefSpecies","drop","Conus californicus",""],["swath","BenthicReefSpecies","drop","Cucmaria salma",""],["swath","BenthicReefSpecies","drop","Cucamaria salma",""],["swath","BenthicReefSpecies","drop","Cucumaria salma",""],["swath","BenthicReefSpecies","drop","Cucumaria sp.",""],["swath","BenthicReefSpecies","drop","Cucumaria sp",""],["swath","BenthicReefSpecies","drop","Eudistylia polymorpha",""],["swath","BenthicReefSpecies","drop","Lysmata californica",""],["swath","BenthicReefSpecies","drop","Norrisia norrisi",""],["swath","BenthicReefSpecies","drop","Norrisia norrisii",""],["swath","BenthicReefSpecies","drop","pagspp",""],["swath","BenthicReefSpecies","drop","Pseudoceros montereyensis",""],["swath","BenthicReefSpecies","drop","Spheciospongia confoederata",""],["UPC","BenthicReefSpecies","rename","Anthopleura artemisa","Anthopleura artemisia"],["UPC","BenthicReefSpecies","rename","Agarium fimbriatum","Agarum fimbriatum"],["UPC","BenthicReefSpecies","rename","Cystoseira osmundacea","Stephanocystis osmundacea"],["UPC","BenthicReefSpecies","rename","Phyllospadix sp.","Phyllospadix sp"],["UPC","BenthicReefSpecies","rename","Lophogorgia chilensis","Leptogorgia chilensis"],["UPC","BenthicReefSpecies","rename","brown algae - turf","brown algae - filamentous"],["UPC","BenthicReefSpecies","rename","Laminaria farlowii","Laminaria holdfast"],["UPC","BenthicReefSpecies","rename","laminaria farlowii","Laminaria holdfast"],["UPC","BenthicReefSpecies","rename","watersipora bryozoan","Watersipora subtorquata"],["UPC","BenthicReefSpecies","rename","Pterygophora californica","Pterygophora holdfast"],["UPC","BenthicReefSpecies","rename","Hymenamphiastra cyanocrypta","Acanthancora cyanocrypta"],["UPC","BenthicReefSpecies","rename","Acanthocora cyanocrypta","Acanthancora cyanocrypta"],["UPC","BenthicReefSpecies","rename","Tethya californica","Tethya californiana"],["UPC","BenthicReefSpecies","rename","Pachycerianthus fimbratus","Pachycerianthus fimbriatus"],["UPC","BenthicReefSpecies","rename","Codium fragile","green algae"],["UPC","BenthicReefSpecies","rename","tubeworm","tubeworm - solitary"],["UPC","BenthicReefSpecies","rename","Cystoseira holdfast","Stephanocystis osmundacea"],["UPC","BenthicReefSpecies","rename","Stephanocystis holdfast","Stephanocystis osmundacea"],["UPC","BenthicReefSpecies","rename","Eisenia holdfast","Eisenia arborea"],["UPC","BenthicReefSpecies","rename","sargassum horneri","Sargassum horneri"],["UPC","BenthicReefSpecies","rename","Crassedoma giganteum","Crassadoma gigantea"],["UPC","BenthicReefSpecies","rename","scaleside piddock","Parapholas californica"],["UPC","BenthicReefSpecies","rename","Scaleside piddock","Parapholas californica"],["UPC","BenthicReefSpecies","rename","bryozoans","bryozoan"],["UPC","BenthicReefSpecies","rename","coraline algae - crustose","coralline algae - crustose"],["UPC","BenthicReefSpecies","rename","coraline algae - erect","coralline algae - erect"],["UPC","BenthicReefSpecies","rename","scum","detritus"],["UPC","BenthicReefSpecies","rename","macrocystis holdfast","Macrocystis holdfast"],["UPC","BenthicReefSpecies","rename","Pelagophycus holdfast","Pelagophycus porra"],["UPC","BenthicReefSpecies","rename","Agarum holdfast","Agarum fimbriatum"],["UPC","BenthicReefSpecies","rename","Agaram holdfast","Agarum fimbriatum"],["UPC","BenthicReefSpecies","rename","Sabellid/Serpulid/Spirobranchus/Eudistylia","Sabellid Serpulid Spirobranchus Eudistylia"],["UPC","BenthicReefSpecies","rename","Zoanthid","zoanthid"],["UPC","BenthicReefSpecies","rename","Zooanthid","zoanthid"],["UPC","BenthicReefSpecies","rename","zooanthid","zoanthid"],["UPC","Substrate","rename","Bedrock","bedrock"],["UPC","Substrate","rename","Boulder","boulder"],["UPC","Substrate","rename","Cobble","cobble"],["UPC","Substrate","rename","Sand","sand"],["ISC","BenthicReefSpecies","rename","Megastrea undosa","Megastraea undosa"],["ISC","BenthicReefSpecies","rename","Megastraea crenulata","Megathura crenulata"],["ISC","BenthicReefSpecies","rename","Strongylocentrotus franciscanus","Mesocentrotus franciscanus"],["ISC","BenthicReefSpecies","rename","Strongylocentotrus franciscanus","Mesocentrotus franciscanus"],["ISC","BenthicReefSpecies","rename","Strongylocentrotus fransiscanus","Mesocentrotus franciscanus"],["ISC","BenthicReefSpecies","rename","Stronglycentrotus franciscanus","Mesocentrotus franciscanus"],["ISC","BenthicReefSpecies","rename","Stronglyocentrotus franciscanus","Mesocentrotus franciscanus"],["ISC","BenthicReefSpecies","rename","Stronglyocentrotus purpuratus","Strongylocentrotus purpuratus"],["ISC","BenthicReefSpecies","rename","Strongylocentrotus pupuratus","Strongylocentrotus purpuratus"],["ISC","BenthicReefSpecies","rename","Strogylocentrotus purpuratus","Strongylocentrotus purpuratus"],["ISC","BenthicReefSpecies","rename","S. franciscanus","Mesocentrotus franciscanus"],["ISC","BenthicReefSpecies","rename","S. purpuratus","Strongylocentrotus purpuratus"],["ISC","BenthicReefSpecies","rename","Panuluris interruptus","Panulirus interruptus"],["ISC","BenthicReefSpecies","rename","Kelletia kelletia","Kelletia kelletii"],["ISC","BenthicReefSpecies","rename","Kelletia Kelletii","Kelletia kelletii"],["ISC","BenthicReefSpecies","rename","Kelletia killetii","Kelletia kelletii"],["ISC","BenthicReefSpecies","rename","Panilirus interruptus","Panulirus interruptus"],["ISC","BenthicReefSpecies","rename","Panularis interruptus","Panulirus interruptus"],["ISC","SizeClassUnits","rename","MM","mm"]],"armSites":["Santa Monica AR - A","Santa Monica AR - B","Santa Monica AR - C","Marina del Rey AR - K","Marina del Rey AR - I","Marina del Rey AR - F","Hermosa Beach AR - Giants","PVR 2A","PVR 2B","PVR 2C","PVR 4D","PVR 4B","PVR 4C","PVR 5A","PVR 5B","PVR 5C","PVR 6A","PVR 6D","PVR 6C","PVR 7A","PVR 7B","PVR 7C","PVR 8A","PVR 8B","PVR 8C","Santa Monica Bay AR - 9","Santa Monica Bay AR - 7","Santa Monica Bay AR - 5","Santa Monica Bay AR - 11","Santa Monica Bay AR - 14","Santa Monica Bay AR - 16","Santa Monica Bay AR - 17","Santa Monica Bay AR - 19","Santa Monica Bay AR - 20","Santa Monica Bay AR - 22","Star of Scotland","Marina del Rey AR - O","Marina del Rey AR - H","Marina del Rey AR - C","Marina del Rey AR - R","Marina del Rey AR - Q","Hermosa Beach AR - NW","Hermosa Beach AR - AC","Hermosa Beach AR - Pier Pilings","Hermosa Beach AR - Boxes","Redondo Beach AR - C","Redondo Beach AR - Barge","Redondo Beach AR - D","Redondo Beach AR - E","Redondo Beach AR - FG","Redondo Beach AR - IJ","Wreck of the Avalon","PVR 1A","PVR 1B","PVR 1C","PVR 3A","PVR 3D","PVR 3B","PVR 3C","PVR 4A","PVR 6B","Olympic Shipwreck","Georgia Straits Shipwreck","Bolsa Chica AR - A","Bolsa Chica AR - 19","Huntington Beach AR - D12","Huntington Beach AR - DC4","Huntington Beach AR - C2","Huntington Beach AR - B4","Huntington Beach AR - A4"],"allSites":["AI - West Isle","AI - Middle Isle","AI - Black Seabass Reef","AI - East Isle","AI - Lighthouse Reef","AI - East Fish Camp","AI - Admiral's Reef","Santa Monica AR - A","Santa Monica AR - B","Santa Monica AR - C","Santa Monica Jetty - Exterior","Santa Monica Jetty - Interior","Marina del Rey AR - K","Marina del Rey AR - I","Marina del Rey AR - F","Marina del Rey Breakwater - Exterior","Hermosa Beach AR - Giants","PVR 2A","PVR 2B","PVR 2C","PVR 4D","PVR 4B","PVR 4C","PVR 5A","PVR 5B","PVR 5C","PVR 6A","PVR 6D","PVR 6C","PVR 7A","PVR 7B","PVR 7C","PVR 8A","PVR 8B","PVR 8C","Santa Monica Bay AR - 9","Santa Monica Bay AR - 7","Santa Monica Bay AR - 5","Santa Monica Bay AR - 11","Santa Monica Bay AR - 14","Santa Monica Bay AR - 16","Santa Monica Bay AR - 17","Santa Monica Bay AR - 19","Santa Monica Bay AR - 20","Santa Monica Bay AR - 22","Star of Scotland","Marina del Rey AR - O","Marina del Rey AR - H","Marina del Rey AR - C","Marina del Rey AR - R","Marina del Rey AR - Q","Hermosa Beach AR - NW","Hermosa Beach AR - AC","Hermosa Beach AR - Pier Pilings","Hermosa Beach AR - Boxes","KH - Bend","KH - Portofino","KH - West Breakwater","KH - Point","KH - East Jetty","Redondo Beach AR - C","Redondo Beach AR - Barge","Redondo Beach AR - D","Redondo Beach AR - E","Redondo Beach AR - FG","Redondo Beach AR - IJ","Wreck of the Avalon","PVR 1A","PVR 1B","PVR 1C","PVR 3A","PVR 3D","PVR 3B","PVR 3C","PVR 4A","PVR 6B","LACSD 120 Inch Outfall","LACSD 90 Inch Outfall","Cabrillo Jetty","Cabrillo Breakwater","POLA - Shallow Water Habitat","POLA - Pier 400","POLA - Angels Gate West","POLA - Angels Gate East","POLA - Middle Breakwall","Olympic Shipwreck","Georgia Straits Shipwreck","Bolsa Chica AR - A","Bolsa Chica AR - 19","Huntington Beach AR - D12","Huntington Beach AR - DC4","Huntington Beach AR - C2","Huntington Beach AR - B4","Huntington Beach AR - A4","Zuniga Jetty","SNI - Begg Rock","San Luis","Jalama","NCI - Lobster Shack","NCI - Keyhole","MCI - Middle Grounds","HK - Sportfisher","HK - H. Kelp","HK - IW","HK - Fishing Reef","HK - Atlantis","HK - Southeast Rock","HK - Reference Reef","HK - Queen Mary","HK - Lobster Traps","Isla San Martin","Matlahuayl","Children's Pool","La Jolla","South La Jolla","Point Loma North","Point Loma Central","NBPL North","NBPL Central","NBPL South","Point Loma South","Cabrillo Monument - Zone 1","Cabrillo Monument - Zone 2","Cabrillo National Monument","Escondido West","Escondido East","Malibu Bluffs","Big Rock","El Matador","Lechuza","Point Dume","Little Dume West","Little Dume East","Deep Hole West","Deep Hole East","Leo Carrillo","Nicholas Canyon West","Nicholas Canyon East","El Sol","El Pescador","La Piedra","Malibu Bluffs Eelgrass","Oil Platform Irene","Oil Platform Holly","Oil Platform B","Oil Platform Grace","Oil Platform Gilda","Oil Platform Edith","Oil Platform Elly","Oil Platform Ellen","Oil Platform Esther","Oil Platform Eureka","Oil Platform Eva","Buck Gully","Little Corona","Crystal Cove","Abalone Point","Shaw's Cove","Heisler Park","Laguna Beach","Dana Point","OCTA 1","OCTA 2","OCTA 3","OCTA 4","OCTA 5","San Mateo Kelp","San Onofre","Barn Kelp","Carlsbad","South Carlsbad","Leucadia","Encinitas","Swami's","San Elijo","Cardiff","Hawthorne Reef","Point Vicente West","Long Point West","Long Point East","Old Marineland","120 Reef","Abalone Cove Kelp West","Portuguese Point","Flat Rock North","Flat Rock South","Ridges North","Ridges South","Rocky Point North","Rocky Point South","Lunada Bay","Portuguese Bend","Bunker Point","Burial Grounds","Old 18th","Cape Point","KOU Rock","3 Palms West","3 Palms East","Whites Point","Cairns","Point Fermin","Resort Point","Honeymoon Cove","Segovia","Christmas Tree Cove","Marguerite West","Marguerite Central","Marguerite East","Golden Cove","Underwater Arch","Albondigas","Point Vicente East","Abalone Cove Kelp East","San Bonitos - Tranquility Bay","San Bonitos - Bat Ray City","SCLI - Northwest Harbor West","SCLI - Northwest Harbor","SCLI - Reflector Reef","SCLI - Boy Scout Camp","SCLI - Station 2","SCLI - Station 1","SCLI - Purseseine Rock","SCLI - Lil Flower","SCLI - Pyramid Cove","SCLI - Horse Beach Cove","SCLI - China Point","SCLI - Lost Point","SCLI - Mail Point","SCLI - Eel Point","SCLI - South Range","SCLI - North Range","SCLI - Castle Rock","SDB9 - Eelgrass Control","SDB4","SDB7","SDB3","SDB6","SDB2","SDB5","SDB1","SDB8 - Eelgrass Enhancement","SDB10 - Island","SDB11 - Rock","SDB12 - Highspot","SDB13 - Reference","SMI - Super Pin","SMI - Cuyler","SMI - Harris Point Reserve","SMI - Crook Point","SMI - Tyler Bight","SNI - Sand Spit","SNI - Station 1","SNI - Dutch Harbor","SNI - Aerolight","SNI - Elephant Seal Beach","SNI - Cormorant Rock","SNI - Boilers","Cojo","Bullito","Arroyo Quemado","Naples","IV Reef","Lead Better Beach","Carp Reef","Horseshoe Reef","SBI - Arch Point","SBI - Graveyard Canyon","SBI - Southeast Sealion","SBI - Southeast Reef","SBI - Cat Canyon","SBI - Sutil","SBI - Webster's Arch","SCAI - Johnson's Rocks","SCAI - Indian Rock","SCAI - Howland's Landing","SCAI - Lion Head","SCAI - Ship Rock","SCAI - Isthmus Reef","SCAI - Bird Rock","SCAI - Intake Pipes","SCAI - Blue Cavern","SCAI - West Quarry","SCAI - Ripper's Cove","SCAI - Twin Rocks","SCAI - Italian Gardens","SCAI - Hen Rock","SCAI - Torqua","SCAI - Casino Point","SCAI - Lover's Cove","SCAI - East Quarry","SCAI - Salta Verde","SCAI - China Point","SCAI - Indian Head","SCAI - Fred Rock","SCAI - Banana Rock","SCAI - Pedestal Rock","SCAI - Pin Rock","SCAI - Reference Reef 2","SCAI - HSWRI Net Pen","SCAI - Reference Reef 1","SCAI - Cat Harbor","SCAI - Lobster Bay","SCAI - Cape Cortez","SCAI - Kelp Point","SCAI - Iron Bound Cove","SCAI - West Kelp","SCAI - Eagle Rock","SCRI - Painted Cave","SCRI - Hazards","SCRI - Pelican","SCRI - Coche Point","SCRI - Potato Pasture","SCRI - Cavern Point","SCRI - Scorpion","SCRI - Little Scorpion","SCRI - San Pedro Point","SCRI - Middle Arch","SCRI - Yellowbanks","SCRI - Valley","SCRI - Gull Island","SCRI - Forney","SRI - Rodes Reef","SRI - Beacon Reef","SRI - Monacos","SRI - The Nine","SRI - Jolla Vieja","SRI - Johnson's Lee North","SRI - Johnson's Lee South","SRI - South Point","SRI - Chickasaw","SRI - Trancion Canyon","SRI - Cluster Point","SRI - Bee Rock"],"lookups":{"fish":[["Abudefduf troschelii","99103"],["Agonidae","36600"],["Agonopsis sterletus","16601"],["Agonopsis vulsa","36602"],["Albula gilberti","99118"],["Alloclinus holderi","37501"],["Alosa sapidissima","99101"],["Amphistichus argenteus","15400"],["Amphistichus koelzi","15415"],["Anchoa delicatissima","11101"],["Anisotremus davidsonii","15600"],["Apogon guadalupensis","99114"],["Argentina sialis","11500"],["Artedius corallinus","36415"],["Artedius lateralis","16399"],["Artedius notospilotus","36416"],["Artedius sp.","37545"],["Artedius Type 16","37550"],["Atherinidae","14200"],["Atherinops affinis","14400"],["Atherinopsidae","14300"],["Atherinopsis californiensis","20011"],["Atractoscion nobilis","15201"],["Aulorhynchus flavidus","16800"],["Azurina hirundo","99027"],["Bairdiella icistia","35201"],["Baitball","99122"],["Balistes polylepis","99111"],["Bathylagus ochotensis","39091"],["Bodianus diplotaenia","99022"],["Bothidae","33800"],["Brachyistius frenatus","39991"],["Carangidae","39900"],["Caulolatilus princeps","39005"],["Cephaloscyllium ventriosum","39014"],["Chaenopsis alepidota","37510"],["Chaetodon humeralis","99105"],["Cheilopogon pinnatibarbatus","30202"],["Cheilotrema saturnum","15200"],["Chilara taylori","18102"],["Chitonotus pugetensis","16402"],["Chromis alta","99021"],["Chromis punctipinnis","15500"],["Chromis sp.","15502"],["Citharichthys sordidus","13802"],["Citharichthys sp.","33801"],["Citharichthys stigmaeus","13801"],["Clevelandia ios","36908"],["Clinidae","37500"],["Clinidae Type A","37551"],["Clinidae Type B","37502"],["Clinidae Type C","37592"],["Clinidae Type D","37593"],["Clinocottus analis","36403"],["Clupeidae","30100"],["Clupeiformes","30101"],["Cosmocampus arctus","26815"],["Cottidae","36000"],["Cottidae Type A","36021"],["Cottidae Type B","36022"],["Cottidae Type E","36023"],["Cottus asper","36004"],["Cyclopteridae","39090"],["Cymatogaster aggregata","39992"],["Cynoscion xanthulus","35202"],["Cypselurus sp.","30201"],["Damalichthys vacca","39999"],["Diaphus theta","33012"],["Embiotoca jacksoni","39993"],["Embiotoca lateralis","20012"],["Embiotocidae","39990"],["Engraulidae","31100"],["Engraulis mordax","11102"],["Epinephelus labriformis","99031"],["Etrumeus teres","11103"],["Exocoetidae","30200"],["Fodiator acutus","30203"],["Fundulus parvipinnis","99017"],["Galeorhinus galeus","99115"],["Genyonemus lineatus","15202"],["Gibbonsia elegans","17502"],["Gibbonsia metzi","17503"],["Gibbonsia sp.","37503"],["Gibbonsia Type A","37507"],["Gibbonsia Type B","37508"],["Gibbonsia Type C","37509"],["Gillichthys mirabilis","36903"],["Girella nigricans","15800"],["Glyptocephalus zachirus","13811"],["Gobiesocidae","37400"],["Gobiesocidae Type A","37402"],["Gobiesox maeandricus","17401"],["Gobiesox rhessodon","17400"],["Gobiidae","36900"],["Gobiidae Type A/C","36905"],["Gobiidae Type D","36902"],["Gymnothorax mordax","99019"],["Gymnura marmorata","20610"],["Haemulidae","99107"],["Haemulon californiensis","15602"],["Halichoeres semicinctus","15702"],["Hermosilla azurea","35801"],["Heterodontus francisci","39006"],["Heterostichus rostratus","17504"],["Hexagrammidae","39092"],["Hexagrammos decagrammus","39007"],["Hexanchus griseus","99032"],["Hippoglossina stomata","13803"],["Hyperprosopon argenteum","39994"],["Hypsoblennius gentilis","39023"],["Hypsoblennius gilberti","19002"],["Hypsoblennius jenkinsi","17508"],["Hypsoblennius sp.","37511"],["Hypsurus caryi","39995"],["Hypsypops rubicundus","15501"],["Icelinus quadriseriatus","39024"],["Icelinus/Chitonotus","99034"],["Icelinus/Orthonopias","36001"],["Ilypnus gilberti","36909"],["Kyphosidae","35800"],["Kyphosus analogus","99102"],["Kyphosus elegans","99108"],["Labridae","35700"],["Labrisomus xanti","37506"],["Leiocottus hirundo","36002"],["Lepidogobius lepidus","33308"],["Leptocottus armatus","36024"],["Lethops connectens","99100"],["Leuresthes tenuis","20013"],["Liparis mucosus","39019"],["Lyopsetta exilis","13815"],["Lythrypnus dalli","16903"],["Lythrypnus sp.","16902"],["Lythrypnus zebra","16904"],["Medialuna californiensis","19016"],["Menidia beryllina","99112"],["Menticirrhus undulatus","15203"],["Merlucciidae","13300"],["Merluccius productus","13310"],["Micrometrus minimus","39996"],["Mugil cephalus","99016"],["Mustelus sp.","39015"],["Mycteroperca jordani","99120"],["Mycteroperca xenarcha","14020"],["Myctophidae","33010"],["Myliobatis californica","39008"],["Nannobranchium ritteri","33011"],["Neoclinus blanchardi","17506"],["Neoclinus sp.","37504"],["Neoclinus stephensae","17507"],["Neoclinus uninotatus","17510"],["Nicholsina denticulata","99028"],["No fish","90001"],["Odontopyxis trispinosa","36601"],["Oligocottus snyderi","36404"],["Oligocottus/Clinocottus sp.","36499"],["Oligocottus/Clinocottus Type A","36402"],["Oligocottus/Clinocottus Type B","36492"],["Oligocottus/Clinocottus Type C","36493"],["Ophidiidae","38000"],["Ophidion scrippsae","18103"],["Ophiodon elongatus","39013"],["Opisthonema medirastre","30103"],["Opisthonema sp.","30104"],["Orthonopias triacis","36003"],["Oxyjulis californica","15700"],["Oxylebius pictus","16311"],["Paraclinus integripinnis","37505"],["Paralabrax clathratus","14010"],["Paralabrax maculatofasciatus","14011"],["Paralabrax nebulifer","14012"],["Paralabrax sp.","34010"],["Paralichthys californicus","13804"],["Paralichthys/Xystreurys","33804"],["Paranthias colonus","99026"],["Pareques viola","99030"],["Parophrys vetulus","13817"],["Peprilus simillimus","14600"],["Phanerodon atripes","99020"],["Phanerodon furcatus","39997"],["Pholidae","39500"],["Plagiotremus azaleus","99106"],["Platyrhinoidis triseriata","39009"],["Pleuronectidae","33810"],["Pleuronectiformes","33890"],["Pleuronichthys coenosus","13818"],["Pleuronichthys decurrens","13819"],["Pleuronichthys guttulatus","13813"],["Pleuronichthys ritteri","13820"],["Pleuronichthys verticalis","13821"],["Pomacentridae","35501"],["Porichthys myriaster","17300"],["Porichthys notatus","17301"],["Porichthys sp.","37300"],["Quietula y-cauda","36910"],["Rathbunella alleni","99117"],["Rathbunella hypoplecta","39018"],["Rhacochilus toxotes","39998"],["Rhinobatos productus","39012"],["Rhinogobiops nicholsii","16900"],["Rimicola eigenmanni","37403"],["Rimicola muscarum","37404"],["Rimicola sp.","37401"],["Roncador stearnsii","15204"],["Ruscarius creaseri","36401"],["Sarda chiliensis","19022"],["Sardinops sagax","30102"],["Sciaenidae","35200"],["Sciaenidae Complex 1","49001"],["Sciaenidae Complex 2","49002"],["Scomber japonicus","19021"],["Scomberomorus sierra","99119"],["Scorpaena guttata","16100"],["Scorpaenichthys marmoratus","16412"],["Scorpaenidae","36100"],["Scorpaenodes xyris","99113"],["Sebastes atrovirens","36120"],["Sebastes auriculatus","36111"],["Sebastes carnatus","36112"],["Sebastes caurinus","36122"],["Sebastes chrysomelas","36124"],["Sebastes constellatus","36123"],["Sebastes dallii","36119"],["Sebastes hopkinsi","36125"],["Sebastes jordani","16126"],["Sebastes juv-brown complex","99018"],["Sebastes levis","16128"],["Sebastes melanops","20008"],["Sebastes miniatus","36113"],["Sebastes mystinus","36114"],["Sebastes paucispinis","36115"],["Sebastes rastrelliger","36121"],["Sebastes serranoides","36116"],["Sebastes serranoides/S. flavidus","99123"],["Sebastes serriceps","36118"],["Sebastes sp.","36110"],["Sebastes umbrosus","16143"],["Semicossyphus pulcher","15701"],["Seriola lalandi","39901"],["Seriphus politus","15205"],["Serranidae","34000"],["Sphyraena argentea","15601"],["Squalus suckleyi","99109"],["Squatina californica","39010"],["Stegastes sp.","99029"],["Stenobrachius leucopsarus","13010"],["Stereolepis gigas","14021"],["Stromateidae","34600"],["Symphurus atricaudus","13900"],["Syngnathus californiensis","26812"],["Syngnathus exilis","26816"],["Syngnathus leptorhynchus","26813"],["Syngnathus sp.","36813"],["Synodontidae","33000"],["Synodus lucioceps","13000"],["Tarletonbeania crenularis","99121"],["Tilapia sp.","38800"],["Torpedo californica","39017"],["Trachurus symmetricus","19900"],["Triakis semifasciata","39016"],["Tridentiger trigonocephalus","99104"],["Triphoturus mexicanus","19008"],["Typhlogobius californiensis","36904"],["Umbrina roncador","25200"],["Urobatis halleri","39011"],["Xystreurys liolepis","13805"],["Zalembius rosaceus","99116"],["Zapteryx exasperata","10602"],["Hyporhamphus rosae","HYPROS"]],"swath":[["Acanthodoris lutea","ACALUT"],["Acanthodoris rhodoceras","ACARHO"],["Actinostella bradleyi","ACTBRA"],["Agarum fimbriatum","AGAFIM"],["Alaria marginata","ALAMAR"],["Anthopleura artemisia","ANTART"],["Anthopleura elegantissima","ANTELE"],["Anthopleura sola","ANTSOL"],["Anthopleura sp","ANTSPP"],["Anthopleura xanthogrammica","ANTXAN"],["Aplysia californica","APLCAL"],["Aplysia vaccaria","APLVAC"],["Apostichopus californicus","APOCAL"],["Apostichopus parvimensis","APOPAR"],["Astropecten armatus","ASTARM"],["Patiria miniata","ASTMIN"],["Astrometis sertulifera","ASTSER"],["Baptodoris mimetica","BAPMIM"],["Berthella californica","BERCAL"],["Cadlina flavomaculata","CADFLA"],["Cadlina limbaughorum","CADLIM"],["Cadlina luteomarginata","CADLUT"],["Calliostoma annulatum","CALANN"],["Romaleon antennarium","CANANT"],["Cancer sp","CANSPP"],["Centrostephanus coronatus","CENCOR"],["Ceratostoma and Pteropurpura","CERFOL"],["Felimida macfarlandi","CHRMAC"],["Codium fragile","CODFRA"],["Costaria costatum","COSCOS"],["Craniella arb","CRAARB"],["Crassadoma gigantea","CRAGIG"],["Cryptochiton stelleri","CRYSTE"],["Neobernaya spadicea","CYPSPA"],["Stephanocystis osmundacea","CYSOSM"],["Dermasterias imbricata","DERIMB"],["Desmarestia foliacea","DESFOL"],["Desmarestia ligulata","DESLIG"],["Diaulula sandiegensis","DIASAN"],["Dirona albolineata","DIRALB"],["Doriopsilla albopunctata","DORALB"],["Doris montereyensis","DORMON"],["Egregia menziesii","EGRMEN"],["Eisenia arborea","EISARB"],["Epiactis prolifera","EPIPRO"],["Eugorgia rubens","EUGRUB"],["Felimare californiensis","FELCAL"],["Felimida macfarlandi","FELMAC"],["Felimare porterae","FELPOR"],["Flabellina iodinea","FLAIOD"],["Haliotis corrugata","HALCOR"],["Haliotis cracherodii","HALCRA"],["Haliotis fulgens","HALFUL"],["Haliotis kamtschatkana","HALKAM"],["Haliotis kamtschatkana assimilis","HALKAMASS"],["Haliotis rufescens","HALRUF"],["Haliotis sorenseni","HALSOR"],["Haliotis sp","HALSPP"],["Haliotis wallalensis","HALWAL"],["Henricia sp","HENLEV"],["Henricia sp","HENSPP"],["Heptacarpus sitchensis","HEPSIT"],["Hermissenda opalescens","HERCRA"],["Hermissenda opalescens","HEROPA"],["Holothuria zacae","HOLZAC"],["Janolus barbarensis","JANBAR"],["Jorunna pardus","JORPAR"],["Kelletia kelletii","KELKEL"],["Laminaria farlowii","LAMFAR"],["Saccharina latissima","LAMSAC"],["Laminaria setchellii","LAMSET"],["Leptogorgia chilensis","LEPCHI"],["Limacia cockerelli","LIMCOC"],["Linckia columbiae","LINCOL"],["Pomaulax gibberosus","LITGIB"],["Lovenia cordiformis","LOVCOR"],["Loxorhynchus grandis","LOXGRA"],["Luidia armata","LUIARM"],["Lytechinus pictus","LYTANA"],["Lytechinus pictus","LYTPIC"],["Macrocystis pyrifera","MACPYR"],["Mediaster aequalis","MEDAEQ"],["Megathura crenulata","MEGCRE"],["Megastraea undosa","MEGUND"],["Mesocentrotus franciscanus","MESFRA"],["Metacarcinus anthonyi","METANT"],["Metridium farcimen","METFAR"],["Metridium farcimen","METSEN"],["Metridium farcimen","METSPP"],["Muricea californica","MURCAL"],["Muricea fruticosa","MURFRU"],["Navanax inermis","NAVINE"],["Neobernaya spadicea","NEOSPA"],["Nereocystis luetkeana","NERLUE"],["No species","NOSPE"],["Octopus bimaculoides","OCTBIM"],["Octopus rubescens","OCTRUB"],["Okenia rosacea","OKEROS"],["Ophioplocus esmarki","OPHESM"],["Ophioderma panamensis","OPHPAN"],["Orthasterias koehleri","ORTKOE"],["Pachycerianthus fimbriatus","PACFIM"],["Panulirus interruptus","PANINT"],["Apostichopus californicus","PARCAL"],["Apostichopus parvimensis","PARPAR"],["Patiria miniata","PATMIN"],["Peltodoris nobilis","PELNOB"],["Pelagophycus porra","PELPOR"],["Pisaster brevispinus","PISBRE"],["Pisaster giganteus","PISGIG"],["Pisaster ochraceus","PISOCH"],["Pododesmus macrochisma","PODCEP"],["Pododesmus macrochisma","PODMAC"],["Polycera tricolor","POLTRI"],["Pomaulax gibberosus","POMGIB"],["Pseudosuberites montiniger","PSEMON"],["Pterygophora californica","PTECAL"],["Ceratostoma and Pteropurpura","PTETRI"],["Pugettia foliolata","PUGFOL"],["Pugettia producta","PUGPRO"],["Pugettia richii","PUGRIC"],["Pycnopodia helianthoides","PYCHEL"],["Romaleon antennarium","ROMANT"],["Saccharina latissima","SACLAT"],["Sargassum horneri","SARHOR"],["Sargassum muticum","SARMUT"],["Sargassum palmeri","SARPAL"],["Sargassum sp","SARSPP"],["Sclerasterias heteropaes","SCLHET"],["Stephanocystis dioica","STEDIO"],["Stephanocystis osmundacea","STEOSM"],["Mesocentrotus franciscanus","STRFRA"],["Strongylocentrotus purpuratus","STRPUR"],["Stylaster californicus","STYCAL"],["Stylatula elongata","STYELO"],["Stylasterias forreri","STYFOR"],["Styela montereyensis","STYMON"],["Styela plicata","STYPLI"],["Taliepus nuttallii","TALNUT"],["Tegula regina","TEGREG"],["Tethya californiana","TETCAL"],["Tetilla sp B","TETSPB"],["Triopha catalinae","TRICAT"],["Tritonia festiva","TRIFES"],["Trikentrion helium","TRIHEL"],["Trikentrion helium","TRIKEN"],["Tylodina fungina","TYLFUN"],["Undaria pinnatifida","UNDPIN"],["Urticina columbiana","URTCOL"],["Urticina coriacea","URTCOR"],["Urticina crassicornis","URTCRA"],["Urticina lofotensis","URTLOF"],["Urticina mcpeaki","URTMCP"],["Urticina piscivora","URTPIS"],["Urticina sp","URTSPP"],["Metandrocarpa taylori","METTAY"]],"UPC":[["Acanthocora cyanocrypta","ACACYA"],["anemone","ANEM"],["Anthopleura elegantissima","ANTELE"],["Anthopleura sola","ANTSOL"],["Anthopleura sp","ANTSPP"],["barnacle","BARN"],["bryozoan","BRYO"],["Bugula californica","BUGCAL"],["Diopatra ornata","CHAET/DIO"],["Chaceia ovoidea","CHAOVO"],["Clavelina huntsmani","CLAHUN"],["tunicate - colonial","COMTUN"],["Corynactis californica","CORCAL"],["Crassadoma gigantea","CRAGIG"],["coralline algae - crustose","CRUCOR"],["Cucumaria sp","CUCSPP"],["cup coral","CUPCOR"],["Stephanocystis osmundacea","CYSOSM"],["detritus","DETRITUS"],["Diaperoecia californica","DIACAL"],["Didemnum carnulentum","DIDCAR"],["Disporella separata","DISSEP"],["Egregia menziesii","EGRMEN"],["Eisenia arborea","EISARB"],["Eisenia arborea","EISHOLD"],["coralline algae - erect","ERECOR"],["brown algae - erect","ERECTBRWN"],["red algae - erect","ERECTRED"],["Eudistylia polymorpha","EUDPOL"],["brown algae - filamentous","FILABRWN"],["green algae","GREEN"],["hydroid","HYDROID"],["Laminaria holdfast","LAMHOLD"],["Leptogorgia chilensis","LEPCHI"],["Macrocystis holdfast","MACHOLD"],["Metridium farcimen","METFAR"],["Metridium farcimen","METSEN"],["Metridium farcimen","METSPP"],["Muricea californica","MURCAL"],["Muricea fruticosa","MURFRU"],["mussel","MUSSEL"],["Myxicola infundibulum","MYXINF"],["Alcyonium rudyi","OCORAL"],["other holdfast","OTHER"],["Pachycerianthus fimbriatus","PACFIM"],["Pelagophycus holdfast","PELHOLD"],["Phragmatopoma californica","PHRCAL"],["Phyllospadix sp","PHYSPP"],["Pterygophora holdfast","PTEHOLD"],["Pycnoclavella stanleyi","PYCSTA"],["bare rock","ROCKCOV"],["Salmacina tribranchiata","SALTRI"],["bare sand","SANDCOV"],["Sargassum horneri","SARHOR"],["Sargassum muticum","SARMUT"],["Sargassum palmeri","SARPAL"],["Sargassum sp","SARSPP"],["Parapholas californica","SCALESIDE"],["scum","SCUM"],["sediment/mud","SEDMUD"],["Serpulorbis squamigerus","SERPET"],["Sabellid/Serpulid/Spirobranchus/Eudistylia","SERPULA"],["Serpulorbis squamigerus","SERSQU"],["Serpula vermicularis","SERVER"],["shell debris","SHELL"],["tunicate - solitary","SOLTUN"],["Spirobranchus spinosus","SPIRO"],["sponge","SPONGE"],["Stephanocystis dioica","STEDIO"],["Stephanocystis osmundacea","STEOSM"],["Strongylocentrotus franciscanus","STRFRA"],["Stylaster californica","STYCAL"],["Tethya californica","TETAUR"],["Tethya californica","TETCAL"],["tubeworm","TUBE"],["tubeworm mat","TUBEMAT"],["red algae - turf","TURFRED"],["Urticina crassicornis","URTCRA"],["Urticina lofotensis","URTLOF"],["Urticina mcpeaki","URTMCP"],["Urticina sp","URTSPP"],["Watersipora subtorquata","WATSUB"],["Zonaria farlowii","ZONFAR"]],"ISC":[["Haliotis corrugata","HALCOR"],["Haliotis cracherodii","HALCRA"],["Haliotis fulgens","HALFUL"],["Haliotis kamtschatkana","HALKAM"],["Haliotis kamtschatkana assimilis","HALKAMASS"],["Haliotis rufescens","HALRUF"],["Haliotis sorenseni","HALSOR"],["Haliotis sp","HALSPP"],["Haliotis wallalensis","HALWAL"],["Kelletia kelletii","KELKEL"],["Megastraea undosa","LITUND"],["Lytechinus pictus","LYTANA"],["Megathura crenulata","MEGCRE"],["Megastraea undosa","MEGUND"],["Mesocentrotus franciscanus","MESFRA"],["Panulirus interruptus","PANINT"],["Mesocentrotus franciscanus","STRFRA"],["Strongylocentrotus purpuratus","STRPUR"]],"Sites":["120 Reef","3 Palms East","3 Palms West","Abalone Cove Kelp East","Abalone Cove Kelp West","Abalone Point","AI - Admiral's Reef","AI - Black Seabass Reef","AI - East Fish Camp","AI - East Isle","AI - Lighthouse Reef","AI - Middle Isle","AI - West Isle","Albondigas","Arroyo Quemado","Barn Kelp","Big Rock","Buck Gully","Bullito","Bunker Point","Burial Grounds","Cabrillo Breakwater","Cabrillo Jetty","Cabrillo Monument - Zone 1","Cabrillo Monument - Zone 2","Cabrillo National Monument","Cairns","Cape Point","Cardiff","Carlsbad","Carp Reef","Children's Pool","Christmas Tree Cove","Cojo","Crystal Cove","Dana Point","Deep Hole East","Deep Hole West","El Matador","El Pescador","El Sol","Encinitas","Escondido East","Escondido West","Flat Rock North","Flat Rock South","Golden Cove","Hawthorne Reef","Heisler Park","Hermosa Beach AR - AC","Hermosa Beach AR - Boxes","Hermosa Beach AR - Giants","Hermosa Beach AR - NW","Hermosa Beach AR - Pier Pilings","HK - Atlantis","HK - Fishing Reef","HK - H. Kelp","HK - IW","HK - Lobster Traps","HK - Queen Mary","HK - Reference Reef","HK - Southeast Rock","HK - Sportfisher","Honeymoon Cove","Horseshoe Reef","Isla San Martin","IV Reef","Jalama","KH - Bend","KH - East Jetty","KH - Point","KH - Portofino","KH - West Breakwater","KOU Rock","La Jolla","La Piedra","LACSD 120 Inch Outfall","LACSD 90 Inch Outfall","Laguna Beach","Lead Better Beach","Lechuza","Leo Carrillo","Leucadia","Little Corona","Little Dume East","Little Dume West","Long Point East","Long Point West","Lunada Bay","Malibu Bluffs","Marguerite Central","Marguerite East","Marguerite West","Marina Del Rey AR - F","Marina Del Rey AR - I","Marina Del Rey AR - K","Matlahuayl","MCI - Middle Grounds","Naples","NBPL Central","NBPL North","NBPL South","NCI - Keyhole","NCI - Lobster Shack","Nicholas Canyon East","Nicholas Canyon West","Oil Platform B","Oil Platform Edith","Oil Platform Ellen","Oil Platform Elly","Oil Platform Esther","Oil Platform Eureka","Oil Platform Eva","Oil Platform Gilda","Oil Platform Grace","Oil Platform Holly","Oil Platform Irene","Old 18th","Old Marineland","Point Dume","Point Fermin","Point Loma Central","Point Loma North","Point Loma South","Point Vicente East","Point Vicente West","POLA - Angels Gate East","POLA - Angels Gate West","POLA - Middle Breakwall","POLA - Pier 400","POLA - Shallow Water Habitat","Portuguese Bend","Portuguese Point","PVR 1A","PVR 1B","PVR 1C","PVR 2A","PVR 2B","PVR 2C","PVR 3A","PVR 3B","PVR 3C","PVR 3D","PVR 4A","PVR 4B","PVR 4C","PVR 4D","PVR 5A","PVR 5B","PVR 5C","PVR 6A","PVR 6B","PVR 6C","PVR 7A","PVR 7B","PVR 7C","PVR 8A","PVR 8B","PVR 8C","Redondo Beach AR - C","Resort Point","Ridges North","Ridges South","Rocky Point North","Rocky Point South","San Bonitos - Bat Ray City","San Bonitos - Tranquility Bay","San Elijo","San Luis","San Mateo Kelp","San Onofre","Santa Monica AR - A","Santa Monica AR - B","Santa Monica AR - C","SBI - Arch Point","SBI - Cat Canyon","SBI - Graveyard Canyon","SBI - Southeast Reef","SBI - Southeast Sealion","SBI - Sutil","SBI - Webster's Arch","SCAI - Banana Rock","SCAI - Bird Rock","SCAI - Blue Cavern","SCAI - Cape Cortez","SCAI - Cat Harbor","SCAI - China Point","SCAI - Eagle Rock","SCAI - East Quarry","SCAI - Fred Rock","SCAI - Hen Rock","SCAI - Howland's Landing","SCAI - HSWRI Net Pen","SCAI - Indian Head","SCAI - Indian Rock","SCAI - Intake Pipes","SCAI - Iron Bound Cove","SCAI - Isthmus Reef","SCAI - Italian Gardens","SCAI - Johnson's Rocks","SCAI - Kelp Point","SCAI - Lion Head","SCAI - Lobster Bay","SCAI - Lover's Cove","SCAI - Pedestal Rock","SCAI - Pin Rock","SCAI - Reference Reef 1","SCAI - Reference Reef 2","SCAI - Ripper's Cove","SCAI - Salta Verde","SCAI - Ship Rock","SCAI - Twin Rocks","SCAI - West Kelp","SCAI - West Quarry","SCLI - Boy Scout Camp","SCLI - Castle Rock","SCLI - China Point","SCLI - Eel Point","SCLI - Horse Beach Cove","SCLI - Lil Flower","SCLI - Lost Point","SCLI - Mail Point","SCLI - North Range","SCLI - Northwest Harbor","SCLI - Northwest Harbor West","SCLI - Purseseine Rock","SCLI - Pyramid Cove","SCLI - Reflector Reef","SCLI - South Range","SCLI - Station 1","SCLI - Station 2","SCRI - Cavern Point","SCRI - Coche Point","SCRI - Forney","SCRI - Gull Island","SCRI - Hazards","SCRI - Little Scorpion","SCRI - Middle Arch","SCRI - Painted Cave","SCRI - Pelican","SCRI - Potato Pasture","SCRI - San Pedro Point","SCRI - Scorpion","SCRI - Valley","SCRI - Yellowbanks","SDB1","SDB10 - Island","SDB11 - Rock","SDB12 - Highspot","SDB13 - Reference","SDB2","SDB3","SDB4","SDB5","SDB6","SDB7","SDB8 - Eelgrass Enhancement","SDB9 - Eelgrass Control","Segovia","Shaw's Cove","SMI - Crook Point","SMI - Cuyler","SMI - Harris Point Reserve","SMI - Super Pin","SMI - Tyler Bight","SNI - Aerolight","SNI - Begg Rock","SNI - Boilers","SNI - Cormorant Rock","SNI - Dutch Harbor","SNI - Elephant Seal Beach","SNI - Sand Spit","SNI - Station 1","South Carlsbad","South La Jolla","SRI - Beacon Reef","SRI - Bee Rock","SRI - Chickasaw","SRI - Cluster Point","SRI - Johnson's Lee North","SRI - Johnson's Lee South","SRI - Jolla Vieja","SRI - Monacos","SRI - Rodes Reef","SRI - South Point","SRI - The Nine","SRI - Trancion Canyon","Star of Scotland","Swami's","Underwater Arch","Whites Point","Wreck of the Avalon","Zuniga Jetty"]}};
 </script>
 <script>
@@ -4757,8 +4760,12 @@ document.addEventListener('DOMContentLoaded', () => {
 // around the v3.16 engine, progress file and export.
 // Sheet A in the engine = the human entry (Entry 1). Sheet B = Claude's entry.
 // ════════════════════════════════════════════════════════════════════
-const PIPE_VERSION = '3.0';
+const PIPE_VERSION = '3.1';
 const STATE_FILE = 'pipeline_state.json';
+// v3.1: the CRANE Pipeline folder (root) holds the site folders and Checked/.
+// The five tables are exported to Checked/csv files to merge; MOVE TO CHECKED moves the site folder into Checked.
+const CHECKED_DIR = 'Checked', CSV_MERGE_DIR = 'csv files to merge';
+const NON_SITE_DIRS = /^(checked|pipeline build|scanned data sheets|crane_training_dataset)$|^[._~]/i;
 const REF_STORE_KEY = 'crane_pipeline_ref_override';
 const TABLE_TYPES = CORE.TABLES.map(t => t.type);
 const STAGES = [
@@ -4768,7 +4775,7 @@ const STAGES = [
 
 const PIPE = {
   mode: null,            // 'folder' | 'files'
-  dir: null, parentDir: null,
+  dir: null, parentDir: null, root: null, siteParent: null,
   files: { human: null, claude: null, pdf: null },   // {name, file, size, lastModified, hash}
   candidates: { human: [], claude: [], pdf: [] },
   site: '', survey: '',
@@ -5006,13 +5013,16 @@ async function openPickedFolder(dir) {
   const items = await listDir(dir);
   const xlsx = items.filter(i => i.kind === 'file' && /\.xlsx$/i.test(i.name));
   const subdirs = items.filter(i => i.kind === 'directory');
-  if (!xlsx.length && subdirs.length) {
+  // CRANE Pipeline itself holds CRANE Template.xlsx, so a Checked folder marks it, not the absence of .xlsx files
+  const isRoot = subdirs.some(i => i.name === CHECKED_DIR);
+  if (isRoot || (!xlsx.length && subdirs.length)) {
     PIPE.parentDir = dir;
     idbPut('parentDir', dir);
+    if (isRoot) { PIPE.root = dir; idbPut('rootDir', dir); }
     renderSitePicker(dir, subdirs);
     return;
   }
-  await openSiteFolder(dir);
+  await openSiteFolder(dir, null);
 }
 async function reopenLast(key) {
   const dir = await idbGet(key);
@@ -5021,20 +5031,41 @@ async function reopenLast(key) {
     const p = await dir.requestPermission({ mode: 'readwrite' });
     if (p !== 'granted') return;
   } catch (e) { alertBox('Could not reopen ' + dir.name + ': ' + e.message); return; }
-  if (key === 'parentDir') { PIPE.parentDir = dir; renderSitePicker(dir, (await listDir(dir)).filter(i => i.kind === 'directory')); }
-  else await openSiteFolder(dir);
+  if (key === 'parentDir') {
+    const subdirs = (await listDir(dir)).filter(i => i.kind === 'directory');
+    PIPE.parentDir = dir;
+    if (subdirs.some(i => i.name === CHECKED_DIR)) PIPE.root = dir;
+    renderSitePicker(dir, subdirs);
+  } else {
+    let parent = null;
+    try { parent = await idbGet('siteParent'); } catch (e) { parent = null; }
+    await openSiteFolder(dir, parent || null);
+  }
 }
 async function renderSitePicker(parent, subdirs) {
   const box = $('site-picker');
-  box.innerHTML = '<div class="pipe-h3">Sites in ' + h(parent.name) + '</div><div class="site-grid" id="site-grid"></div>';
-  const grid = $('site-grid');
-  for (const s of subdirs) {
+  const isRoot = subdirs.some(s => s.name === CHECKED_DIR);
+  const active = isRoot ? subdirs.filter(s => !NON_SITE_DIRS.test(s.name)) : subdirs;
+  box.innerHTML = '<div class="pipe-h3">Sites in ' + h(parent.name) + '</div><div class="site-grid" id="site-grid"></div>' +
+    (isRoot ? '<details class="checked-sites"><summary class="pipe-h3">Checked sites</summary><div class="site-grid" id="site-grid-checked"></div></details>' : '');
+  const addBtn = (grid, s, par, cls) => {
     const b = document.createElement('button');
-    b.className = 'site-btn';
+    b.className = 'site-btn' + (cls ? ' ' + cls : '');
     b.textContent = s.name;
-    b.onclick = () => openSiteFolder(s.handle);
+    b.onclick = () => openSiteFolder(s.handle, par);
     grid.appendChild(b);
     (async () => { try { await s.handle.getFileHandle(STATE_FILE); b.classList.add('has-state'); b.title = 'Has saved progress'; } catch (e) { /* none */ } })();
+  };
+  const grid = $('site-grid');
+  if (!active.length) grid.innerHTML = '<span class="pipe-muted">No site folders waiting.</span>';
+  active.forEach(s => addBtn(grid, s, parent, ''));
+  if (isRoot) {
+    try {
+      const checked = subdirs.find(s => s.name === CHECKED_DIR).handle;
+      const cs = (await listDir(checked)).filter(i => i.kind === 'directory' && i.name !== CSV_MERGE_DIR && !/^[._~]/.test(i.name));
+      const g2 = $('site-grid-checked');
+      if (g2) cs.forEach(s => addBtn(g2, s, checked, 'checked'));
+    } catch (e) { /* Checked not readable */ }
   }
 }
 
@@ -5046,10 +5077,18 @@ function classify(names) {
   return { human, claude, pdf };
 }
 
-async function openSiteFolder(dir) {
+async function openSiteFolder(dir, parent) {
+  // the CRANE Pipeline folder is never a site, however it was reached (REOPEN from v3.0 saved it as one)
+  if ((await listDir(dir)).some(i => i.kind === 'directory' && i.name === CHECKED_DIR)) {
+    if (PIPE.view !== 'start') showView('start');
+    await openPickedFolder(dir);
+    return;
+  }
   PIPE.mode = 'folder';
   PIPE.dir = dir;
+  PIPE.siteParent = parent || null;
   idbPut('siteDir', dir);
+  idbPut('siteParent', parent || null);
   const items = await listDir(dir);
   const names = items.filter(i => i.kind === 'file').map(i => i.name);
   PIPE.candidates = classify(names);
@@ -5820,7 +5859,7 @@ function renderStart() {
   el.innerHTML =
     '<div class="pipe-card start-card">' +
       '<div class="pipe-h2">Open a site</div>' +
-      '<p>Pick the site folder in <code>CRANE Pipeline</code> (or <code>CRANE Pipeline</code> itself and then the site). ' +
+      '<p>Pick the <code>CRANE Pipeline</code> folder, then the site (a site folder on its own also works). ' +
       'The folder needs Claude\'s entry (.xlsx). The Entry 1 Google Sheet can be read from Google Drive in Stage 1, or downloaded as .xlsx into the folder. ' +
       'If a progress file is there, the site opens where you left off.</p>' +
       '<div class="start-btns">' +
@@ -6122,26 +6161,20 @@ function renderExport() {
   let html = '<div class="pipe-h2">6 Export</div><div class="pipe-card"><table class="pipe-table"><thead><tr><th>table</th><th>status</th><th>open rows</th><th>export file</th></tr></thead><tbody>' +
     TABLE_TYPES.map(t => { const ts = PIPE.state.tables[t]; return '<tr><td>' + h(CORE.TABLES.find(x => x.type === t).tab) + '</td><td>' + statusChip(ts.status) + '</td><td>' + (ts.unresolved === null || ts.unresolved === undefined ? '–' : ts.unresolved) + '</td><td>' + h(names[t]) + '</td></tr>'; }).join('') +
     '<tr><td colspan="3">reconciliation log (which entry each value came from)</td><td>' + h(names.log) + '</td></tr></tbody></table>';
-  if (stageOk('compare')) html += '<div class="pipe-next"><button class="pipe-btn primary" onclick="doExport()">' + (PIPE.mode === 'folder' ? 'SAVE THE EXPORT TO ' + h(PIPE.dir.name) : 'DOWNLOAD THE EXPORT') + '</button></div>';
+  if (stageOk('compare')) html += (PIPE.mode === 'folder' ? '<p class="pipe-muted">The five tables go to CRANE Pipeline/' + CHECKED_DIR + '/' + CSV_MERGE_DIR + '. The reconciliation log goes to the site folder (' + h(PIPE.dir.name) + ').</p>' : '') +
+    '<div class="pipe-next"><button class="pipe-btn primary" onclick="doExport()">' + (PIPE.mode === 'folder' ? 'SAVE THE EXPORT' : 'DOWNLOAD THE EXPORT') + '</button></div>';
   else html += '<div class="pipe-note">The export is available when all five tables are marked done.</div>';
   html += '</div>';
-  if (PIPE.lastExport) html += '<div class="pipe-card good"><div class="pipe-h3">Saved ' + h(fmtTime(PIPE.lastExport.at)) + '</div>' + PIPE.lastExport.files.map(f => h(f)).join('<br>') + '</div>';
+  if (PIPE.lastExport) html += '<div class="pipe-card good"><div class="pipe-h3">Saved ' + h(fmtTime(PIPE.lastExport.at)) + '</div>' + exportWhere(PIPE.lastExport) + '</div>';
   if (PIPE.lastExport && PIPE.exportProblems && PIPE.exportProblems.length) html += '<div class="pipe-card warn"><div class="pipe-h3">' + PIPE.exportProblems.length + ' value' + (PIPE.exportProblems.length === 1 ? '' : 's') + ' to fix in Excel</div>' +
     '<p>These are in the export as they stand. They are also listed in the reconciliation log ("needs fixing in Excel").</p>' +
     issueTable(PIPE.exportProblems, ['tab', 'line', 'DepthZone', 'TransectType', 'DiveReplicate', 'col', 'value', 'why'], ['table', 'csv line', 'DepthZone', 'TransectType', 'rep', 'column', 'value', 'what to do']) + '</div>';
   else if (PIPE.lastExport && PIPE.exportProblems) html += '<div class="pipe-card good">No UNREAD_WRITEIN, untranslated entry or #N/A in the export.</div>';
   else if (PIPE.state.exports && PIPE.state.exports.length) {
     const last = PIPE.state.exports[PIPE.state.exports.length - 1];
-    html += '<div class="pipe-card"><div class="pipe-h3">Last export ' + h(fmtTime(last.at)) + '</div>' + last.files.map(h).join('<br>') + '</div>';
+    html += '<div class="pipe-card"><div class="pipe-h3">Last export ' + h(fmtTime(last.at)) + '</div>' + exportWhere(last) + '</div>';
   }
-  if (PIPE.state.exports && PIPE.state.exports.length) {
-    const g = PIPE.state.google || {};
-    html += '<div class="pipe-card ' + (g.movedAt ? 'good' : '') + '"><div class="pipe-h3">Mark site checked</div>' +
-      (g.movedAt ? '<p>&#10003; ' + h(g.name || 'The entry sheet') + ' moved to CRANE Checked ' + h(fmtTime(g.movedAt)) + (g.movedBy ? ' by ' + h(g.movedBy) : '') + '.</p>'
-        : '<p>Move the entry sheet from CRANE Entry 1 to CRANE Checked in Google Drive.</p><button class="pipe-btn primary" onclick="googleMarkChecked()">MOVE ' + h(g.name || PIPE.files.human.name.replace(/\.xlsx$/i, '')) + ' TO CRANE CHECKED</button>' +
-          '<p class="pipe-muted">Without Google sign-in, use CRANE &#8250; Mark site checked in the sheet instead.</p>') +
-      '<p>Then Excel for minor fixes and the final format.</p></div>';
-  }
+  if (PIPE.state.exports && PIPE.state.exports.length) html += moveCardHtml();
   el.innerHTML = html;
 }
 function csvText(rows) { return rows.map(r => r.map(v => '"' + String(v === undefined || v === null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\n') + '\n'; }
@@ -6207,6 +6240,11 @@ function reconLogRows(type) {
 }
 
 async function doExport() {
+  let root = null;
+  if (PIPE.mode === 'folder' && PIPE.dir) {
+    root = await ensureRoot();
+    if (!root) return;
+  }
   if (PIPE.view === 'compare' && PIPE.currentTable) engineSnapshot(PIPE.currentTable);
   const names = exportNames();
   const files = {}, log = [];
@@ -6247,18 +6285,26 @@ async function doExport() {
   PIPE.exportFiles = files;
   const written = Object.keys(files);
   if (PIPE.mode === 'folder' && PIPE.dir) {
-    const existing = written.filter(n => PIPE.fileHandles && PIPE.fileHandles[n]);
+    // the five tables go to Checked/csv files to merge, the log to the site folder
+    let mergeDir;
+    try { mergeDir = await (await root.getDirectoryHandle(CHECKED_DIR)).getDirectoryHandle(CSV_MERGE_DIR, { create: true }); }
+    catch (e) { alertBox('The export could not be saved: ' + CHECKED_DIR + '/' + CSV_MERGE_DIR + ' could not be opened (' + e.message + ').'); return; }
+    const tables = TABLE_TYPES.map(t => names[t]);
+    const existing = [];
+    for (const n of tables) if (await hasFile(mergeDir, n)) existing.push(CSV_MERGE_DIR + '/' + n);
+    if (PIPE.fileHandles && PIPE.fileHandles[names.log]) existing.push(PIPE.dir.name + '/' + names.log);
     const go = async () => {
       try {
         for (const n of written) {
-          const fh = await PIPE.dir.getFileHandle(n, { create: true });
+          const into = tables.includes(n) ? mergeDir : PIPE.dir;
+          const fh = await into.getFileHandle(n, { create: true });
           const w = await fh.createWritable(); await w.write(files[n]); await w.close();
-          PIPE.fileHandles[n] = fh;
+          if (into === PIPE.dir) PIPE.fileHandles[n] = fh;
         }
-        finishExport(written);
+        finishExport(written, { tables: CHECKED_DIR + '/' + CSV_MERGE_DIR, log: PIPE.dir.name });
       } catch (e) { alertBox('The export could not be saved: ' + e.message); }
     };
-    if (existing.length) openModal({ title: 'Replace ' + existing.length + ' file(s)?', message: existing.join(', ') + ' already exist in ' + PIPE.dir.name + '.', confirmLabel: 'REPLACE', danger: true, onConfirm: go });
+    if (existing.length) openModal({ title: 'Replace ' + existing.length + ' file(s)?', message: existing.join(', ') + ' already exist.', confirmLabel: 'REPLACE', danger: true, onConfirm: go });
     else await go();
   } else {
     written.forEach(n => downloadText(files[n], n, 'text/csv'));
@@ -6286,13 +6332,135 @@ function exportProblems(files, names) {
   });
   return out;
 }
-function finishExport(written) {
+function finishExport(written, where) {
   PIPE.lastExport = { at: nowIso(), files: written };
+  if (where) PIPE.lastExport.where = where;
   PIPE.state.exports = (PIPE.state.exports || []).concat([PIPE.lastExport]);
   scheduleSave();
   renderAll();
 }
 function alertBox(msg) { pipeDialog({ title: 'CRANE Pipeline', html: '<p>' + h(msg) + '</p>', buttons: [{ label: 'OK' }] }); }
+
+
+// ── CRANE Pipeline folder, export location and MOVE TO CHECKED (v3.1) ──
+async function hasFile(dir, name) { try { await dir.getFileHandle(name); return true; } catch (e) { return false; } }
+async function hasDir(dir, name) { try { await dir.getDirectoryHandle(name); return true; } catch (e) { return false; } }
+async function sameEntry(a, b) { try { return !!(a && b && a.isSameEntry && await a.isSameEntry(b)); } catch (e) { return false; } }
+function exportWhere(x) {
+  const tables = x.files.filter(n => !/reconciliation log/i.test(n)), log = x.files.filter(n => /reconciliation log/i.test(n));
+  if (!x.where) return x.files.map(h).join('<br>');
+  return '<b>' + h(x.where.tables) + '</b><br>' + tables.map(h).join('<br>') + '<br><b>' + h(x.where.log) + '</b><br>' + log.map(h).join('<br>');
+}
+// The CRANE Pipeline folder: known when the site was picked from it, saved in this browser, or chosen now.
+async function ensureRoot() {
+  if (PIPE.root) return PIPE.root;
+  const saved = await idbGet('rootDir');
+  if (saved) {
+    try { if (await saved.requestPermission({ mode: 'readwrite' }) === 'granted' && await hasDir(saved, CHECKED_DIR)) { PIPE.root = saved; return saved; } }
+    catch (e) { /* choose it again below */ }
+  }
+  if (!window.showDirectoryPicker) { alertBox('Saving to the Checked folder needs Chrome.'); return null; }
+  let d;
+  try { d = await window.showDirectoryPicker({ id: 'crane-pipeline-root', mode: 'readwrite' }); }
+  catch (e) { alertBox('Nothing was saved. Choose the CRANE Pipeline folder (the one that holds ' + CHECKED_DIR + ') to save the export or move the site.'); return null; }
+  if (!await hasDir(d, CHECKED_DIR)) { alertBox('"' + d.name + '" has no ' + CHECKED_DIR + ' folder, so nothing was saved. Choose the CRANE Pipeline folder.'); return null; }
+  PIPE.root = d; idbPut('rootDir', d);
+  return d;
+}
+// The folder that holds the open site folder: the CRANE Pipeline folder, or Checked
+async function findSiteParent(root) {
+  if (PIPE.siteParent) return PIPE.siteParent;
+  try { const d = await root.getDirectoryHandle(PIPE.dir.name); if (await sameEntry(d, PIPE.dir)) return (PIPE.siteParent = root); } catch (e) { /* not there */ }
+  try {
+    const ck = await root.getDirectoryHandle(CHECKED_DIR);
+    const d = await ck.getDirectoryHandle(PIPE.dir.name);
+    if (await sameEntry(d, PIPE.dir)) return (PIPE.siteParent = ck);
+  } catch (e) { /* not there */ }
+  return null;
+}
+function siteInChecked() {
+  return !!((PIPE.state.dropbox && PIPE.state.dropbox.movedAt) || (PIPE.siteParent && PIPE.siteParent.name === CHECKED_DIR));
+}
+function moveCardHtml() {
+  const g = PIPE.state.google || {}, dbx = PIPE.state.dropbox || {};
+  const sheet = g.name || PIPE.files.human.name.replace(/\.xlsx$/i, '');
+  const folder = PIPE.mode === 'folder';
+  const sheetDone = !!g.movedAt, folderDone = folder && siteInChecked();
+  const line = (done, doneText, todo) => '<p>' + (done ? '&#10003; ' + doneText : todo) + '</p>';
+  let html = '<div class="pipe-card ' + (sheetDone && (folderDone || !folder) ? 'good' : '') + '"><div class="pipe-h3">Mark site checked</div>' +
+    line(sheetDone, h(sheet) + ' moved to CRANE Checked ' + h(fmtTime(g.movedAt)) + (g.movedBy ? ' by ' + h(g.movedBy) : '') + '.', 'Google Drive: ' + h(sheet) + ' moves from CRANE Entry 1 to CRANE Checked.');
+  if (folder) html += line(folderDone, 'Site folder ' + h(PIPE.dir.name) + ' is in CRANE Pipeline/' + CHECKED_DIR + (dbx.movedAt ? ' (moved ' + h(fmtTime(dbx.movedAt)) + ')' : '') + '.',
+    'Dropbox: the ' + h(PIPE.dir.name) + ' folder moves into CRANE Pipeline/' + CHECKED_DIR + ' (copied, checked, then the original is deleted).');
+  if (folder && (!sheetDone || !folderDone)) html += '<button class="pipe-btn primary" onclick="moveToChecked()">MOVE TO CHECKED</button>';
+  else if (!folder && !sheetDone) html += '<button class="pipe-btn primary" onclick="googleMarkChecked()">MOVE ' + h(sheet) + ' TO CRANE CHECKED</button>';
+  if (!sheetDone) html += '<p class="pipe-muted">Without Google sign-in, use CRANE &#8250; Mark site checked in the sheet instead.</p>';
+  return html + '<p>Then Excel for minor fixes and the final format.</p></div>';
+}
+// One button: the Google Sheet to CRANE Checked, then the site folder to CRANE Pipeline/Checked.
+// A Google Drive failure does not stop the folder move.
+async function moveToChecked() {
+  const g = PIPE.state.google || {};
+  const needSheet = !g.movedAt, needFolder = PIPE.mode === 'folder' && !siteInChecked();
+  let root = null, parent = null, checked = null;
+  if (needFolder) {
+    root = await ensureRoot();
+    if (!root) return;
+    parent = await findSiteParent(root);
+    if (!parent) { alertBox('The site folder ' + PIPE.dir.name + ' is not directly inside the CRANE Pipeline folder, so it was not moved. Open the site from the CRANE Pipeline folder and try again.'); return; }
+    checked = await root.getDirectoryHandle(CHECKED_DIR);
+    if (parent.name !== CHECKED_DIR && await hasDir(checked, PIPE.dir.name)) { alertBox(CHECKED_DIR + ' already has a folder named "' + PIPE.dir.name + '". Nothing was moved. Rename or remove one of them first.'); return; }
+  }
+  const sheet = g.name || PIPE.files.human.name.replace(/\.xlsx$/i, '');
+  const msg = [];
+  if (needSheet) msg.push('"' + sheet + '" moves from CRANE Entry 1 to CRANE Checked in Google Drive.');
+  if (needFolder && parent.name !== CHECKED_DIR) msg.push('The ' + PIPE.dir.name + ' folder is copied into CRANE Pipeline/' + CHECKED_DIR + ', every file is checked, and then the original is deleted.');
+  if (!msg.length) { if (needFolder) { PIPE.state.dropbox = { movedAt: nowIso(), to: CHECKED_DIR + '/' + PIPE.dir.name }; scheduleSave(); } renderAll(); return; }
+  openModal({ title: 'Move to Checked?', message: msg.join(' '), confirmLabel: 'MOVE', onConfirm: async () => {
+    const report = [];
+    if (needSheet) report.push(await googleMoveSheet());
+    if (needFolder && parent.name !== CHECKED_DIR) report.push(await moveSiteFolder(parent, checked));
+    renderAll();
+    pipeDialog({ title: 'Move to Checked', html: report.map(r => '<p>' + (r.ok ? '&#10003; ' : '<span class="pipe-warn">') + h(r.msg) + (r.ok ? '' : '</span>') + '</p>').join(''), buttons: [{ label: 'OK' }] });
+  } });
+}
+async function copyTree(src, dest, out, prefix) {
+  for (const it of await listDir(src)) {
+    if (it.name === '.DS_Store') continue;
+    if (it.kind === 'directory') { await copyTree(it.handle, await dest.getDirectoryHandle(it.name, { create: true }), out, prefix + it.name + '/'); continue; }
+    const f = await it.handle.getFile();
+    const fh = await dest.getFileHandle(it.name, { create: true });
+    const w = await fh.createWritable(); await w.write(await f.arrayBuffer()); await w.close();
+    out.push({ path: prefix + it.name, size: f.size, handle: fh });
+  }
+}
+// Copy the site folder into Checked, check every file's size, then delete the original.
+// If the copy or the check fails, the partial copy is removed and the original is left as it was.
+async function moveSiteFolder(parent, checked) {
+  const src = PIPE.dir, name = src.name;
+  await saveNow();
+  const copied = [];
+  let dest;
+  try {
+    dest = await checked.getDirectoryHandle(name, { create: true });
+    await copyTree(src, dest, copied, '');
+    for (const c of copied) {
+      const f = await c.handle.getFile();
+      if (f.size !== c.size) throw new Error(c.path + ' is ' + f.size + ' bytes in ' + CHECKED_DIR + ' but ' + c.size + ' bytes in the original');
+    }
+  } catch (e) {
+    try { await checked.removeEntry(name, { recursive: true }); } catch (e2) { /* nothing to remove */ }
+    return { ok: false, msg: 'The ' + name + ' folder was not moved: ' + (e.message || e) + '. The original is unchanged.' };
+  }
+  PIPE.dir = dest; PIPE.siteParent = checked;
+  PIPE.state.dropbox = { movedAt: nowIso(), to: CHECKED_DIR + '/' + name, files: copied.length };
+  await saveNow();
+  PIPE.fileHandles = {};
+  (await listDir(dest)).forEach(i => { if (i.kind === 'file') PIPE.fileHandles[i.name] = i.handle; });
+  idbPut('siteDir', dest); idbPut('siteParent', checked);
+  try { await parent.removeEntry(name, { recursive: true }); }
+  catch (e) { return { ok: false, msg: 'The ' + name + ' folder was copied into ' + CHECKED_DIR + ' (' + copied.length + ' files checked), but the original could not be deleted (' + (e.message || e) + '). Delete it from CRANE Pipeline by hand.' }; }
+  return { ok: true, msg: 'The ' + name + ' folder moved into CRANE Pipeline/' + CHECKED_DIR + ' (' + copied.length + ' files copied and checked, original deleted).' };
+}
 
 // ── boot ──────────────────────────────────────────────────
 function pipelineBoot() {
@@ -6537,29 +6705,45 @@ async function googleRefresh() {
 }
 
 // ── move the sheet to CRANE Checked ──
+// googleMoveSheet never throws and never asks: it returns {ok, msg} for MOVE TO CHECKED.
+async function googleFindSheet(ids) {
+  let g = PIPE.state.google;
+  let fileId = g && g.fileId;
+  if (!fileId) {
+    // the human entry was downloaded by hand: find the sheet by its name
+    const want = PIPE.files.human.name.replace(/\.xlsx$/i, '').replace(/ \(\d+\)$/, '');
+    const hit = (await googleSheetsIn(ids.entry)).filter(f => f.name === want);
+    if (hit.length !== 1) throw new Error(hit.length ? 'More than one sheet named "' + want + '" in CRANE Entry 1. Use CRANE \u203a Mark site checked in the sheet.' : 'No sheet named "' + want + '" in CRANE Entry 1. It may already be in CRANE Checked.');
+    fileId = hit[0].id;
+  }
+  return gdrive('files/' + encodeURIComponent(fileId) + '?' + gq({ fields: 'id,name,parents', supportsAllDrives: true }));
+}
+async function googlePatchMove(f, ids) {
+  await gdrive('files/' + encodeURIComponent(f.id) + '?' + gq({ addParents: ids.checked, removeParents: ids.entry, supportsAllDrives: true, fields: 'id,parents' }),
+    { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+  recordMoved(f);
+}
+async function googleMoveSheet() {
+  const p = googleProblem();
+  if (p) return { ok: false, msg: 'The Google Sheet was not moved: ' + p + ' Use CRANE \u203a Mark site checked in the sheet.' };
+  try {
+    const ids = await googleFolders();
+    const f = await googleFindSheet(ids);
+    if ((f.parents || []).includes(ids.checked)) { recordMoved(f); return { ok: true, msg: '"' + f.name + '" was already in CRANE Checked.' }; }
+    if (!(f.parents || []).includes(ids.entry)) return { ok: false, msg: '"' + f.name + '" is not in CRANE Entry 1, so it was not moved.' };
+    await googlePatchMove(f, ids);
+    return { ok: true, msg: '"' + f.name + '" moved to CRANE Checked in Google Drive.' };
+  } catch (e) { return { ok: false, msg: 'The Google Sheet was not moved: ' + (e.message || e) }; }
+}
+// Without a folder (dropped files): the sheet move on its own, with its own question.
 async function googleMarkChecked() {
   try {
     const ids = await googleFolders();
-    let g = PIPE.state.google;
-    let fileId = g && g.fileId;
-    if (!fileId) {
-      // the human entry was downloaded by hand: find the sheet by its name
-      const want = PIPE.files.human.name.replace(/\.xlsx$/i, '').replace(/ \(\d+\)$/, '');
-      const hit = (await googleSheetsIn(ids.entry)).filter(f => f.name === want);
-      if (hit.length !== 1) { alertBox(hit.length ? 'More than one sheet named "' + want + '" in CRANE Entry 1. Use CRANE › Mark site checked in the sheet.' : 'No sheet named "' + want + '" in CRANE Entry 1. It may already be in CRANE Checked.'); return; }
-      fileId = hit[0].id;
-    }
-    const f = await gdrive('files/' + encodeURIComponent(fileId) + '?' + gq({ fields: 'id,name,parents', supportsAllDrives: true }));
+    const f = await googleFindSheet(ids);
     if ((f.parents || []).includes(ids.checked)) { recordMoved(f); alertBox('"' + f.name + '" is already in CRANE Checked.'); return; }
     if (!(f.parents || []).includes(ids.entry)) { alertBox('"' + f.name + '" is not in CRANE Entry 1, so it was not moved.'); return; }
     openModal({ title: 'Move to CRANE Checked?', message: '"' + f.name + '" moves from ' + GOOGLE.entryFolder + ' to ' + GOOGLE.checkedFolder + ' in ' + ids.where + '.',
-      confirmLabel: 'MOVE', onConfirm: async () => {
-        try {
-          await gdrive('files/' + encodeURIComponent(fileId) + '?' + gq({ addParents: ids.checked, removeParents: ids.entry, supportsAllDrives: true, fields: 'id,parents' }),
-            { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-          recordMoved(f);
-        } catch (e) { alertBox(e.message); }
-      } });
+      confirmLabel: 'MOVE', onConfirm: async () => { try { await googlePatchMove(f, ids); } catch (e) { alertBox(e.message); } } });
   } catch (e) { alertBox(e.message); }
 }
 function recordMoved(f) {
