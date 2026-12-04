@@ -5778,6 +5778,7 @@ async function saveWrite() {
       const fh = await PIPE.dir.getFileHandle(STATE_FILE, { create: true });
       const w = await fh.createWritable();
       await w.write(text); await w.close();
+      PIPE.lastWriteAt = Date.now();
     } else if (PIPE.files.human) {
       if (!lsSet('crane_pipeline_state:' + PIPE.files.human.name, text)) throw new Error('browser storage is not available; use Download progress file');
     }
@@ -6327,6 +6328,7 @@ async function doExport() {
           const fh = await into.getFileHandle(n, { create: true });
           const w = await fh.createWritable(); await w.write(files[n]); await w.close();
           if (into === PIPE.dir) PIPE.fileHandles[n] = fh;
+          PIPE.lastWriteAt = Date.now();
         }
         finishExport(written, { tables: CHECKED_DIR + '/' + CSV_MERGE_DIR, log: PIPE.dir.name });
       } catch (e) { alertBox('The export could not be saved: ' + e.message); }
@@ -6508,10 +6510,28 @@ async function moveToChecked() {
   openModal({ title: 'Move to Checked?', message: msg.join(' '), confirmLabel: 'MOVE', onConfirm: async () => {
     const report = [];
     if (needSheet) report.push(await googleMoveSheet());
-    if (needFolder && parent.name !== CHECKED_DIR) report.push(await moveSiteFolder(parent, checked));
+    if (needFolder && parent.name !== CHECKED_DIR) { await waitForSync(); report.push(await moveSiteFolder(parent, checked)); }
     renderAll();
     pipeDialog({ title: 'Move to Checked', html: report.map(r => '<p>' + (r.ok ? '&#10003; ' : '<span class="pipe-warn">') + h(r.msg) + (r.ok ? '' : '</span>') + '</p>').join(''), buttons: [{ label: 'OK' }] });
   } });
+}
+// Dropbox needs a few seconds to upload what was just written (the export, the progress file); moving the
+// folder before that finishes made a conflicted copy (Jonathan, 4 Dec). Wait until nothing was written for SYNC_WAIT.
+async function waitForSync() {
+  if (PIPE.saveTimer) { clearTimeout(PIPE.saveTimer); PIPE.saveTimer = null; await saveNow(); }
+  if (PIPE.saving) { try { await PIPE.saving; } catch (e) { /* reported by the save */ } }
+  const wait = typeof window.CRANE_SYNC_WAIT === 'number' ? window.CRANE_SYNC_WAIT : 15000;
+  const until = (PIPE.lastWriteAt || 0) + wait;
+  if (Date.now() >= until) return;
+  let el = document.getElementById('sync-wait');
+  if (!el) { el = document.createElement('div'); el.id = 'sync-wait'; el.className = 'g-wait'; document.body.appendChild(el); }
+  el.classList.add('visible');
+  while (Date.now() < until) {
+    el.innerHTML = '<div class="g-wait-box"><div class="g-wait-spin"></div><div class="g-wait-title">Waiting for Dropbox to upload the latest files</div>' +
+      '<p>The folder moves in ' + Math.ceil((until - Date.now()) / 1000) + ' s. Moving it while Dropbox is still uploading makes a conflicted copy.</p></div>';
+    await new Promise(r => setTimeout(r, Math.min(1000, Math.max(0, until - Date.now()))));
+  }
+  el.classList.remove('visible');
 }
 async function copyTree(src, dest, out, prefix, top) {
   for (const it of await listDir(src)) {
@@ -6774,6 +6794,7 @@ async function googleFetchSheet(f) {
       const fh = await PIPE.dir.getFileHandle(name, { create: true });
       const w = await fh.createWritable(); await w.write(new Uint8Array(bytes)); await w.close();
       PIPE.fileHandles[name] = fh;
+      PIPE.lastWriteAt = Date.now();
       file = await fh.getFile();
     } else {
       file = new File([bytes], name, { lastModified: Date.now() });
